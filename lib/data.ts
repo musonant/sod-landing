@@ -2,7 +2,7 @@ export const eventStartDate = new Date('2025-12-15');
 
 export const eventEndDate = new Date('2025-12-21');
 
-export const eventRegistrationLink = process.env.EVENT_REG_URL;
+export const eventRegistrationLink = process.env.NEXT_PUBLIC_EVENT_REG_URL;
 
 export const contactLinks = {
   ig: 'https://www.instagram.com/cman_global/',

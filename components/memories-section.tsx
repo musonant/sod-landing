@@ -1,42 +1,85 @@
-import Image from "next/image"
+import { cn } from '@/lib/utils';
+import Image from 'next/image';
 
 const memories = [
-  "/placeholder.svg?height=300&width=300",
-  "/placeholder.svg?height=300&width=300",
-  "/placeholder.svg?height=300&width=300",
-  "/placeholder.svg?height=300&width=300",
-  "/placeholder.svg?height=300&width=300",
-  "/placeholder.svg?height=300&width=300",
-  "/placeholder.svg?height=300&width=300",
-  "/placeholder.svg?height=300&width=300",
-]
+  {
+    url: '/gallery-1.jpg',
+    portrait: true,
+  },
+  {
+    url: '/gallery-2.jpg',
+    portrait: false,
+  },
+  {
+    url: '/gallery-3.jpg',
+    portrait: false,
+  },
+  {
+    url: '/gallery-4.jpg',
+    portrait: true,
+  },
+  {
+    url: '/gallery-5.jpg',
+    portrait: true,
+  },
+  {
+    url: '/gallery-6.jpg',
+    portrait: true,
+  },
+  {
+    url: '/gallery-1.jpg',
+    portrait: true,
+  },
+  {
+    url: '/gallery-2.jpg',
+    portrait: false,
+  },
+  {
+    url: '/gallery-3.jpg',
+    portrait: true,
+  },
+  {
+    url: '/gallery-4.jpg',
+    portrait: true,
+  },
+  {
+    url: '/gallery-5.jpg',
+    portrait: true,
+  },
+  {
+    url: '/gallery-6.jpg',
+    portrait: true,
+  },
+];
 
 export function MemoriesSection() {
   return (
-    <section className="py-20 bg-gray-50">
+    <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">MEMORIES FROM SOD 2022</h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            Relive the powerful moments and transformative experiences from our previous School of Destiny conference.
-          </p>
+        <div className="mb-16">
+          <h2 className="h1-title mb-4">MEMORIES FROM SOD 2022</h2>
+          <p className="max-w-lg">Sunday 2nd July 2023</p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-5 gap-1 auto-rows-[100px]">
           {memories.map((image, index) => (
-            <div key={index} className="relative overflow-hidden rounded-lg group cursor-pointer">
-              <Image
-                src={image || "/placeholder.svg"}
-                alt={`SOD 2022 Memory ${index + 1}`}
-                width={300}
-                height={300}
-                className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-300"
-              />
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300"></div>
-            </div>
+            <Image
+              key={index}
+              src={`/images/${image.url}` || '/placeholder.svg'}
+              alt={`SOD 2022 Memory ${index + 1}`}
+              width={300}
+              height={300}
+              className={cn(
+                'w-full h-full object-cover rounded-md col-span-1',
+                {
+                  'row-span-1': image.portrait,
+                  'row-span-2': !image.portrait,
+                }
+              )}
+            />
           ))}
         </div>
       </div>
     </section>
-  )
+  );
 }

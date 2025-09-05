@@ -18,8 +18,8 @@ export default function HomePage() {
       <AboutSection />
       <ExperienceSection />
       <MinistersSection />
-      {/* <ScheduleSection />
-      <MemoriesSection /> */}
+      <ScheduleSection />
+      <MemoriesSection />
       <TestimonialsSection />
       <Footer />
     </div>
