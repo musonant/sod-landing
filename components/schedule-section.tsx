@@ -201,7 +201,7 @@ export function ScheduleSection() {
         </div>
 
         <div className="overflow-hidden pr-0">
-          <div className="flex border border-[#30303014] rounded-lg w-fit mb-6 overflow-x-auto no-scrollbar scroll-smooth">
+          <div className="flex border border-[#30303014] rounded-lg mb-6 overflow-x-auto no-scrollbar scroll-smooth">
             {scheduleData?.length === 0
               ? null
               : scheduleData.map((day, index) => (

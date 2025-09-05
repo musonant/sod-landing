@@ -42,7 +42,7 @@ export function MinistersSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-3 gap-y-12 gap-x-8 justify-center">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-y-12 gap-x-8 justify-center">
           {ministers.map((pastor) => (
             <div key={pastor.name} className="flex flex-col items-center">
               <Image
